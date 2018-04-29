@@ -34,10 +34,12 @@ class AjaxClient {
 Decorators are simply methods that take a function as an argument and return a modified, often wrapped version of it. Even without the decorator syntax you can still use the functionality provided by decorator functions.
 
 ```
-log({name: 'ajax', level: 'warn'})(class AjaxClient {
-    registerHandler = depracated(function(name, handler) {
+log({name: 'ajax', level: 'warn'})(
+    class AjaxClient {
+        registerHandler = depracated(function(name, handler) {
+            // ...
+        });
         // ...
-    });
-    // ...
-})
+    }
+);
 ```
