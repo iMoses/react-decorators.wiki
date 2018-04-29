@@ -21,15 +21,13 @@ Assuming that you have a babel setup, as it's outside the scope of this article,
 ```
 @inject('config')
 class AjaxClient {
-
-    constructor(config) {}
+    constructor(config) { ... }
 
     @log({name: 'ajax', level: 'info'})
-    fetch() {}
+    fetch(input, init) { ... }
 
     @depracated
-    handleResponse(response) {}
-
+    handleResponse(response) { ... }
 }
 ```
 
