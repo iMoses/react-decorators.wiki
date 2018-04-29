@@ -30,7 +30,7 @@ class AjaxClient {
 }
 ```
 
-### Without Transpilers
+#### Without Transpilers
 Decorators are simply methods that take a function as an argument and return a modified, often wrapped version of it. Even without the decorator syntax you can still use the functionality provided by decorator functions.
 
 ```
