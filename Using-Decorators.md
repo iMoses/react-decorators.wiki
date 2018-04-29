@@ -21,9 +21,10 @@ Assuming that you have a babel setup, as it's outside the scope of this article,
 ```
 @inject('config')
 class AjaxClient {
-    constructor(config) { ... }
-
-    @log({name: 'ajax', level: 'info'})
+    @log({
+        name: 'ajax', 
+        level: 'info'
+    })
     fetch(input, init) { ... }
 
     @depracated
