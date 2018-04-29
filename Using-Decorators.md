@@ -16,30 +16,22 @@ _Last updated: April 29th, 2018_
 As of writing this article, decorators are still considered a draft (stage 2) and are not an official part of the language. In order to use the ES2015+ decorators syntax (`@decorator`) you'll need a JavaScript transpiler, such as [babel](https://babeljs.io/).
 
 #### Babel Plugin
-I assume that you have a babel setup, as it's outside the scope of this article.
-Install [babel-plugin-transform-decorators-legacy](https://github.com/loganfsmyth/babel-plugin-transform-decorators-legacy/blob/master/README.md), if you haven't already, to enable the use of the decorator syntax.
+Assuming that you have a babel setup, as it's outside the scope of this article, install [babel-plugin-transform-decorators-legacy](https://github.com/loganfsmyth/babel-plugin-transform-decorators-legacy/blob/master/README.md) if you haven't already, to enable the use of the decorators syntax.
 
 ```
-@log({name: 'ajax', level: 'warn'})
+@inject('config')
 class AjaxClient {
+
+    constructor(config) {}
+
+    @log({name: 'ajax', level: 'info'})
+    fetch() {}
+
     @depracated
-    registerHandler(name, handler) {
-        // ...
-    }
-    // ...
+    handleResponse(response) {}
+
 }
 ```
 
 #### Without Transpilers
-Decorators are simply methods that take a function as an argument and return a modified, often wrapped version of it. Even without the decorator syntax you can still use the functionality provided by decorator functions.
-
-```
-log({name: 'ajax', level: 'warn'})(
-    class AjaxClient {
-        registerHandler = depracated(function(name, handler) {
-            // ...
-        });
-        // ...
-    }
-);
-```
+Decorators are simply methods that take a function as an argument and return a modified, often wrapped version of it. Even without transpilers you can still use the functionality provided by decorator functions.
